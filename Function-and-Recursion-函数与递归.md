@@ -37,5 +37,5 @@ Example: T(n) = 3T(n/4) + Θ(n^2) ===> 形成一系列等价的递归树 ===> �
 Tips: 当T(n) = aT(n/b) + f(n)时，递归树的高度是h = log_{b}(n).
 
 ### Solve Recursion III 用代入法求解递归式
-可以使用主方法(Main Theorem)求解一些特殊的递归式。
+可以使用主方法(Master Theorem)求解一些特殊的递归式。
 注意到T(n) = aT(n/b) + f(n)；比较f(n)与O(n^(log_{b}(a)))。如果任意一边大，取大的为递归的解；如果一样大，解为任意一边乘上因子lg(n)。
