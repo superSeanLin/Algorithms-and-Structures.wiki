@@ -4,3 +4,75 @@
 With help of a hashtable (store index), a start pointer (staring index of current window) and an iterator. 
 
 Remember to update start pointer and it is only allowed to move right.
+
+## Sort
+### Application scenario: everywhere
+
+MergeSort: recursively slice the list into two part and merge them. O(n * log(n))
+
+QuickSort: recursively move all elements less than pivot to the left and all elements greater than pivot to the right (partition). Finally, find the right place for the pivot. 
+
+--> QuickSelect (find an element on the right rank, partially sorted).
+
+* in-place modification:
+***
+
+`def partition(nums):`
+
+    pivot = nums[-1]
+
+    idx = 0  # processed index
+
+    for i in range(len(nums)-1):
+
+        if nums[i] < pivot:
+
+            nums[idx], nums[i] = nums[i], nums[idx]
+
+    nums[-1], nums[idx] = nums[idx], nums[-1]
+
+* swap (also can store the pivot and replace index):
+***
+
+`def partition(nums):`
+
+    pivot = nums[-1]
+
+    i, j = 0, len(nums)-1
+
+    while i < j:
+
+        while nums[i] <= pivot and i < j:  # stop when greater than pivot
+
+            i += 1
+
+        nums[i], nums[j] = nums[j], nums[i]
+
+        while nums[j] >= pivot and i < j:  # stop when less than pivot
+
+            j -= 1
+
+        nums[i], nums[j] = nums[j], nums[i]
+
+***
+
+
+## Knuth-Morris-Pratt algorithm (KMP)
+### Application scenario: substring search, string compare
+
+Analyze the given pattern first, figure out which index jump to if the next character fails to match.
+
+***
+
+`def createPI(p):`
+    length = len(p)
+    pi = [0] * length  # next index to jump if fail
+    pi[0] = -1  # first one has no prefix
+    idx = -1  # jumped index
+    for i in range(1, length):
+        while idx != -1 and p[idx+1] != p[i]:  # stop when idx == -1 or next characters match
+            idx = p[idx]
+        if p[i] == p[idx+1]:
+            idx += 1
+        pi[i] = idx
+    return pi
