@@ -54,9 +54,6 @@ QuickSort: recursively move all elements less than pivot to the left and all ele
 
         nums[i], nums[j] = nums[j], nums[i]
 
-***
-
-
 ## Knuth-Morris-Pratt algorithm (KMP)
 ### Application scenario: substring search, string compare
 
@@ -65,14 +62,49 @@ Analyze the given pattern first, figure out which index jump to if the next char
 ***
 
 `def createPI(p):`
+
     length = len(p)
-    pi = [0] * length  # next index to jump if fail
+
+    pi = [0] * length  # next index to jump if next character fails to match; Actually the last index is useless
+
     pi[0] = -1  # first one has no prefix
-    idx = -1  # jumped index
+
+    idx = -1  # Assume characters before this pointer (inclusive) match
+
     for i in range(1, length):
-        while idx != -1 and p[idx+1] != p[i]:  # stop when idx == -1 or next characters match
+
+        while idx != -1 and p[idx+1] != p[i]:  # stop when idx == -1 or the next character match
+
             idx = p[idx]
+
         if p[i] == p[idx+1]:
+
             idx += 1
+
         pi[i] = idx
+
     return pi
+
+`def KMP(s, p):`
+
+    pi = createPI(p)
+
+    idx = -1  # before this pointer, matched
+
+    for i in range(len(s)):
+
+        while idx != -1 and p[idx+1] != s[i]:  # stop when idx == -1 or the next character match
+
+            idx = pi[idx]
+
+        if p[idx+1] == s[i]:
+
+            idx += 1
+
+        if idx == len(p)-1:
+
+            return True
+
+    return False
+
+## a
