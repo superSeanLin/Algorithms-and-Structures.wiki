@@ -116,6 +116,6 @@ If there is no such a leading number, then the whole sequence is within descendi
 
 After finding the leading number, swap it with a just greater number after it. Notice that the sequence after the leading number is descending and swapping doesn't affect the order.
 
-Finally, we reverse the afterward sequence.
+Finally, we reverse the afterward sequence. We will make sequence after the leading number ascending.
 
 ##a
