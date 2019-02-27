@@ -107,4 +107,15 @@ Analyze the given pattern first, figure out which index jump to if the next char
 
     return False
 
-## a
+## Next Permutation Pattern
+### Application scenario: permutation related
+
+Next permutation means no more possible sequence under this leading number. Here, I define the leading number as the farthest number which is less than its right neighbor. 
+
+If there is no such a leading number, then the whole sequence is within descending order, which leads to reverse the whole sequence. 
+
+After finding the leading number, swap it with a just greater number after it. Notice that the sequence after the leading number is descending and swapping doesn't affect the order.
+
+Finally, we reverse the afterward sequence.
+
+##a
