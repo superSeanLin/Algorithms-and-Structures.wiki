@@ -118,4 +118,5 @@ After finding the leading number, swap it with a just greater number after it. N
 
 Finally, we reverse the afterward sequence. We will make sequence after the leading number ascending.
 
-##a
+## Stack
+### Application scenario: parenthese, DFS
