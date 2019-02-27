@@ -54,6 +54,35 @@ QuickSort: recursively move all elements less than pivot to the left and all ele
 
         nums[i], nums[j] = nums[j], nums[i]
 
+* three-way partition; Dutch national flag problem
+***
+
+`def threePartition(nums):`
+
+    pivot = nums[-1]
+
+    idx, idx1, idx2 = 0, 0, len(nums)-1  # idx is end of < pivot, idx1 is end of pivot, idx2 is start of > pivot
+
+    while idx1 <= idx2:
+
+        if nums[idx1] < pivot:
+
+            nums[idx], nums[idx1] = nums[idx1], nums[idx]
+
+            idx += 1
+
+            idx1 += 1
+
+        elif nums[idx1] > pivot:
+
+            nums[idx1], nums[idx2] = nums[idx2], nums[idx1]
+
+            idx2 -= 1
+
+        else:  # == pivot
+
+            idx1 += 1
+
 ## Knuth-Morris-Pratt algorithm (KMP)
 ### Application scenario: substring search, string compare
 
