@@ -311,3 +311,17 @@ Finally, we reverse the afterward sequence. We will make the sequence after the 
         if node.right:
 
             queue.append((node.right, 1-level))
+
+* Morris traversal
+***
+
+Morris traversal can do tree traversal without recursion and extra space. It is based on the idea of a threaded binary tree.
+
+Take in-order traversal for example. Start with root.
+1. if the current node has no left child:
+    * move to its right child
+2. if the current node has left child:
+    * make the current to be the right child of the rightmost node of its left subtree, move to its left
+    * or we already cover this node, we will set the right child of the rightmost node of its left subtree to be None and move to it right
+
+See code: https://www.geeksforgeeks.org/inorder-tree-traversal-without-recursion-and-without-stack/
