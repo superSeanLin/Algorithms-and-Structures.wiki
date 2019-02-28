@@ -289,6 +289,7 @@ Finally, we reverse the afterward sequence. We will make the sequence after the 
 ***
 
 `def levelOrder(root):`  # also could use two queues
+
     if not root:
 
         return 
