@@ -325,3 +325,22 @@ Take in-order traversal for example. Start with root.
     * or we already cover this node, we will set the right child of the rightmost node of its left subtree to be None and move to it right
 
 See code: https://www.geeksforgeeks.org/inorder-tree-traversal-without-recursion-and-without-stack/
+
+## Isomorphism string
+### Application scenario: one each time switch, all switch in one time
+
+
+想到的例子和和楼上类似，很困惑。请教大神们！！！
+以楼上的例子为例：edabc -> dcbca. 我们有 e -> d -> c -> a -> b -> c 的环， 而且 s  <-> p 单射。
+但是注意到 b 和 d 同时指向 c， 如果redirect b -> d, 仍然有环。此时存在路径, edabc -> edadc -> edbdc -> edbda -> ecbca -> dcbca。此作何解？
+
+另外如果考虑顺序，每次从左到右。adce -> dadc 也可成立，并且符合楼主总结的情况。
+
+因为从很多地方看到这题是解环，很怀疑是不是自己的例子有误或者哪里理解错了。十分困惑，请大神们解答一下！！！
+
+结合楼主提到的证明和几个反例，我觉得contex2应该添加条件：如果有loop，但是loop中如果最大的degree > 2， 即函数不是s->p的bijection，仍然可以成立。因为我们永远可以用loop以为的这个点来solve loop（即所谓的extra char），并且不论这个点在不在其他loop里。
+而对于可以选取其他字母的情况，看loop number和可用字母数是不充分的。因为如果有loop重叠的情况，我们可以用一个extra char去solve。所以loop number是一个不紧确的上界，不够充分。同样来自于证明，这种情况下只用看s->p是否injective就够了（当然要考虑range）。
+
+定理1：如果A是B的真子集，那么s可以变换到p，当且仅当R是一个函数。
+
+定理2：如果A与B相等，那么s可以变换到p，当且仅当R是一个函数并且其不是一个除恒等（identity）以外的双射函数。
