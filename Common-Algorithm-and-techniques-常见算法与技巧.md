@@ -145,7 +145,168 @@ If there is no such a leading number, then the whole sequence is within descendi
 
 After finding the leading number, swap it with a just greater number after it. Notice that the sequence after the leading number is descending and swapping doesn't affect the order.
 
-Finally, we reverse the afterward sequence. We will make sequence after the leading number ascending.
+Finally, we reverse the afterward sequence. We will make the sequence after the leading number ascending.
 
 ## Stack
 ### Application scenario: parenthese, DFS
+
+## Tree Traversal
+### Application scenario: tree
+
+* pre-order traversal
+***
+
+`def recursivePre(root):`
+
+    if not root:
+
+        return
+
+    # output root here
+
+    recursivePre(root.left)
+
+    recursivePre(root.right)
+
+`def iterativePre(root):`
+
+    if not root:
+
+        return
+
+    queue = []
+
+    addLeft(root, queue)
+
+    while queue:
+
+        node = queue.pop(0)
+
+        addLeft(node.right)
+
+`def addLeft(root, queue):`
+
+    while root:
+
+        # output root here
+
+        queue.append(root)
+
+        root = root.left
+
+* in-order traversal
+***
+
+`def recursiveIn(root):`
+
+    if not root:
+
+        return
+
+    recursiveIn(root.left)
+
+    # output root here
+
+    recursiveIn(root.right)
+
+`def iterativeIn(root):`
+
+    if not root:
+
+        return
+
+    queue = []
+
+    addLeft(root, queue)
+
+    while queue:
+
+        node = queue.pop(0)
+        
+        # output node here
+
+        addLeft(node.right)
+
+`def addLeft(root, queue):`
+
+    while root:
+
+        queue.append(root)
+
+        root = root.left
+
+
+* post-order traversal
+***
+
+`def recursivePost(root):`
+
+    if not root:
+
+        return
+
+    recursivePost(root.left)
+
+    recursivePost(root.right)
+
+    # output root here
+
+`def iterativePost(root):  # could also use a stack and visited marks`
+
+    if not root:
+
+        return
+
+    prev = None  # last poped node
+
+    stack = []
+
+    addLeft(root, stack)
+
+    while stack:
+
+        top = stack[-1]
+
+        if prev == top.right or not top.right:  # pop only when right child finished
+
+            prev = stack.pop()
+
+            # output prev here
+
+        else:
+
+            addLeft(top.right, stack)
+
+`def addLeft(root, stack):`
+
+    while root:
+
+        stack.append(root)
+
+        root = root.left
+
+* level-order traversal
+***
+
+`def levelOrder(root):`  # also could use two queues
+    if not root:
+
+        return 
+
+    queue = [(root, 0)]
+
+    prev = 1
+
+    while queue:
+
+        node, level = queue.pop(0)
+
+        # check if the level is the same as prev, if not create a new row and change prev; output node here
+
+        if node.left:
+
+            queue.append((node.left, 1-level))
+
+        if node.right:
+
+            queue.append((node.right, 1-level))
