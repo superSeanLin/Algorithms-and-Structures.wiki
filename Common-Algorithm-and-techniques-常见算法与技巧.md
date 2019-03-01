@@ -344,3 +344,11 @@ See code: https://www.geeksforgeeks.org/inorder-tree-traversal-without-recursion
 定理1：如果A是B的真子集，那么s可以变换到p，当且仅当R是一个函数。
 
 定理2：如果A与B相等，那么s可以变换到p，当且仅当R是一个函数并且其不是一个除恒等（identity）以外的双射函数。
+
+
+## XOR
+### Application scenario: single number
+
+Given a non-empty array of integers, every element appears k times except for one. Find that single one.
+For k == 2, apply XOR directly => a XOR 0 = a, a XOR a = 0. For k > 2, need more indicator.
+Also, can use math to solve the single number problem. Take k == 2 for example, a = sum(set(list))*2 - sum(set(list)).
