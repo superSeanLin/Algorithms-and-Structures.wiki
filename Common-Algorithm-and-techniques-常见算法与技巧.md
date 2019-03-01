@@ -382,3 +382,6 @@ use quick and slow pointers to detect cycle and cut the linked list.
 ### Application scenario: graph ranking problem, detect cycle in directed graph
 
 code
+
+## Trie
+### Application scenario: prefix tree
