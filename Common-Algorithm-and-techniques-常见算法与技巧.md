@@ -378,9 +378,11 @@ Also, can use math to solve the single number problem. Take k == 2 for example, 
 
 use quick and slow pointers to detect cycle and cut the linked list.
 
-## Topological sort
-### Application scenario: graph ranking problem, detect cycle in directed graph
+## Cycle detection
+### Application scenario: directed graph and undirected graph, tree
 
+* Topological sort
+* Union Find
 code
 
 ## Trie
