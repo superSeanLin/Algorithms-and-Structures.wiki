@@ -10,6 +10,24 @@ Remember to update start pointer and it is only allowed to move right.
 
 MergeSort: recursively slice the list into two part and merge them. O(n * log(n))
 
+RadixSort: place elements in different ordered buckets based on digits.
+
+***
+
+`def radixSort(nums):`
+    bucket = [[] for i in range(10)]  # intermediate bucket from 0 - 9
+    maximum = max(nums)
+    dev = 1
+    while maximum // dev > 0:  # start from the last digit
+        for e in nums:
+            bucket[(e//dev)%10].append(e)
+        nums = []
+        for each in bucket:
+            nums.extend(each)
+        bucket = [[] for i in range(10)]
+        dev *= 10
+    return nums
+
 QuickSort: recursively move all elements less than pivot to the left and all elements greater than pivot to the right (partition). Finally, find the right place for the pivot. 
 
 --> QuickSelect (find an element on the right rank, partially sorted).
