@@ -371,9 +371,14 @@ Given a non-empty array of integers, every element appears k times except for on
 For k == 2, apply XOR directly => a XOR 0 = a, a XOR a = 0. For k > 2, need more indicator.
 Also, can use math to solve the single number problem. Take k == 2 for example, a = sum(set(list))*2 - sum(set(list)).
 
-## pointer
+## Pointer
 ### Application scenario: linked list
 
 * quick and slow pointers
 
 use quick and slow pointers to detect cycle and cut the linked list.
+
+## Topological sort
+### Application scenario: graph ranking problem, detect cycle in directed graph
+
+code
