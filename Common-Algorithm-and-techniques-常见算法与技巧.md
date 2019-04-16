@@ -395,6 +395,8 @@ use quick and slow pointers to detect cycle and cut the linked list.
 
 * Topological sort
 * Union Find
+* Dijkstra Algorithm with min-heap. Once an edge is poped out from the heap, it means this edge is already relaxed. Untill all edge relaxed.
+
 code
 
 ## Trie
