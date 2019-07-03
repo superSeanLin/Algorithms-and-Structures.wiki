@@ -118,6 +118,8 @@ QuickSort: recursively move all elements less than pivot to the left and all ele
 
 Analyze the given pattern first, figure out which index jump to if the next character fails to match.
 
+For example: x1x2...xi...xn is the pattern and xi is the char fails matching. Then we need to figure out x1...xj which is the subset of x1...xi and x1...xj should match with xk...xi-1 (k = i-2-j). It means if we fail at index i, we jump to j and check if index j+1 matches.
+
 ***
 
 `def createPI(p):`
@@ -128,7 +130,7 @@ Analyze the given pattern first, figure out which index jump to if the next char
 
     pi[0] = -1  # first one has no prefix
 
-    idx = -1  # Assume characters before this pointer (inclusive) match
+    idx = -1  # Assume characters before this pointer (inclusive) match; similar trick from RemoveDuplicate and Partition
 
     for i in range(1, length):
 
