@@ -206,23 +206,23 @@ Finally, we reverse the afterward sequence. We will make the sequence after the 
 
         return
 
-    queue = []
+    stack = []
 
-    addLeft(root, queue)
+    addLeft(root, stack)
 
-    while queue:
+    while stack:
 
-        node = queue.pop(0)
+        node = stack.pop()
 
-        addLeft(node.right)
+        addLeft(node.right, stack)
 
-`def addLeft(root, queue):`
+`def addLeft(root, stack):`
 
     while root:
 
         # output root here
 
-        queue.append(root)
+        stack.append(root)
 
         root = root.left
 
@@ -247,23 +247,23 @@ Finally, we reverse the afterward sequence. We will make the sequence after the 
 
         return
 
-    queue = []
+    stack = []
 
-    addLeft(root, queue)
+    addLeft(root, stack)
 
-    while queue:
+    while stack:
 
-        node = queue.pop(0)
+        node = stack.pop()
         
         # output node here
 
-        addLeft(node.right)
+        addLeft(node.right, stack)
 
-`def addLeft(root, queue):`
+`def addLeft(root, stack):`
 
     while root:
 
-        queue.append(root)
+        stack.append(root)
 
         root = root.left
 
