@@ -13,7 +13,7 @@ MergeSort: recursively slice the list into two part and merge them. O(n * log(n)
 RadixSort: place elements in different ordered buckets based on digits.
 
 ***
-need HeapSort
+need HeapSort, every sort from GeeksforGeeks
 
 `def radixSort(nums):`
 
