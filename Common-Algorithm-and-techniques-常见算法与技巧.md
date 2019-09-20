@@ -406,3 +406,5 @@ code
 
 ## Trie
 ### Application scenario: prefix tree
+
+GCD 铺格子证明，wikipedia动态演示
