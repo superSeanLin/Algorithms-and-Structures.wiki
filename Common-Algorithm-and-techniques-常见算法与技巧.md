@@ -407,4 +407,4 @@ code
 ## Trie
 ### Application scenario: prefix tree
 
-GCD 铺格子证明，wikipedia动态演示
+GCD 铺格子证明，wikipedia动态演示 https://en.wikipedia.org/wiki/Euclidean_algorithm#/media/File:Euclidean_algorithm_1071_462.gif
