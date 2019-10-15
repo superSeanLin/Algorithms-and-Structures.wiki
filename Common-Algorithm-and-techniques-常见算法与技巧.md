@@ -408,3 +408,7 @@ code
 ### Application scenario: prefix tree
 
 GCD 铺格子证明，wikipedia动态演示 https://en.wikipedia.org/wiki/Euclidean_algorithm#/media/File:Euclidean_algorithm_1071_462.gif
+
+Prefix Sum
+https://www.geeksforgeeks.org/number-subarrays-m-odd-numbers/
+https://www.geeksforgeeks.org/maximum-value-array-m-range-increment-operations/
