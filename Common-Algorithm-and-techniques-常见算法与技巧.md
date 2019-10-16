@@ -60,6 +60,7 @@ QuickSort: recursively move all elements less than pivot to the left and all ele
 
             nums[idx], nums[i] = nums[i], nums[idx]
 
+            idx += 1
     nums[-1], nums[idx] = nums[idx], nums[-1]
 
 * swap (also can store the pivot and replace index):
