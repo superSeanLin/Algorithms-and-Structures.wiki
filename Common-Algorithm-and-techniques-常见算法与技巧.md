@@ -413,3 +413,5 @@ GCD 铺格子证明，wikipedia动态演示 https://en.wikipedia.org/wiki/Euclid
 Prefix Sum
 https://www.geeksforgeeks.org/number-subarrays-m-odd-numbers/
 https://www.geeksforgeeks.org/maximum-value-array-m-range-increment-operations/
+
+Use two heap to find a median of a stream. If we know the length of the stream, then just need one heap.
