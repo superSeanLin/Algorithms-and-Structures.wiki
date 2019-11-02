@@ -419,3 +419,5 @@ Use two heap to find a median of a stream. If we know the length of the stream, 
 指针知道能解释多少的内存；如果拿子类指针指向父类对象，会导致解释其他内存空间的情况。
 
 单调栈，单调队列
+
+Binary search final stage: high | low, then check which range valid
