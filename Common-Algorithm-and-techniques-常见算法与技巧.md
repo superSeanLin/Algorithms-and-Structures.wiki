@@ -421,3 +421,5 @@ Use two heap to find a median of a stream. If we know the length of the stream, 
 单调栈，单调队列
 
 Binary search final stage: high | low, then check which range valid
+
+DFS find SCC (strong connected component) in linear time
