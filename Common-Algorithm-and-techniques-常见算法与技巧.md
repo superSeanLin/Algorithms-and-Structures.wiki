@@ -63,6 +63,40 @@ QuickSort: recursively move all elements less than pivot to the left and all ele
             idx += 1
     nums[-1], nums[idx] = nums[idx], nums[-1]
 
+* sum-up:
+***
+`def quickSort(self, nums, l, r):`
+
+        if l >= r:  # empty
+
+            return
+
+        idx = self.partition(nums, pivot, l, r)  # idx is the index of pivot
+
+        self.quickSort(nums, l, idx-1)
+
+        self.quickSort(nums, idx+1, r)
+
+        return
+        
+`def partition(self, nums, pivot, l, r):`  # assume only one pivot
+
+        pivot = nums[r]
+
+        idx = l
+
+        for i in range(l, r):
+
+            if nums[i] < pivot:  # move all < pivot to left
+
+                nums[idx], nums[i] = nums[i], nums[idx]
+
+                idx += 1
+
+        nums[idx], nums[r] = nums[r], nums[idx]
+
+        return idx
+
 * swap (also can store the pivot and replace index):
 ***
 
