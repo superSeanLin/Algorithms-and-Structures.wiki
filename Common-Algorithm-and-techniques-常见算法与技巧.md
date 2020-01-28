@@ -459,3 +459,42 @@ Binary search final stage: high | low, then check which range valid
 DFS find SCC of DAG (strong connected component) in linear time
 
 Can use zip(*matrix) to get col of matrix
+
+## BackTracking
+### Application scenario: test and find all possibility
+
+* Example: combination sum
+***
+`def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:`
+
+        def dfs(start, target, path):
+
+            if target == 0:  # base case
+
+                res.append(path[:])  # copy list
+
+                return
+
+            for i in range(start, n):  # start with each candidates for each target
+
+                curr = candidates[i]
+
+                if target < curr:  # already smaller, not valid afterwards
+
+                    break
+
+                path.append(curr)
+
+                dfs(i, target-curr, path)  # or use copy constructor: dfs(i, target, path+[curr])
+
+                path.pop()  # compensate
+            
+        res = []
+
+        candidates.sort()
+
+        n = len(candidates)
+
+        dfs(0, target, [])
+
+        return res
