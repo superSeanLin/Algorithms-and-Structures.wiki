@@ -429,6 +429,7 @@ Also, can use math to solve the single number problem. Take k == 2 for example, 
 use quick and slow pointers to detect cycle and cut the linked list.
 
 * find middle item, reverse the list in O(n), find last N nodes
+* find the start of the loop/cycle
 
 ## Cycle detection
 ### Application scenario: directed graph and undirected graph, tree
