@@ -461,6 +461,8 @@ DFS find SCC of DAG (strong connected component) in linear time
 
 Can use zip(*matrix) to get col of matrix
 
+iterator, generator and yield
+
 ## BackTracking
 ### Application scenario: test and find all possibility
 
